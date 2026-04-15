@@ -1,10 +1,11 @@
 ---
 phase: 1
 slug: 01-basic-framework
-status: draft
+status: approved
 shadcn_initialized: false
 preset: default (shadcn/ui auto-detects Tailwind v4 during init)
 created: 2026-04-15
+reviewed_at: 2026-04-15
 ---
 
 # Phase 1 -- UI Design Contract
@@ -55,13 +56,13 @@ Declared values (multiples of 4, using Tailwind v4 spacing utilities):
 |------|------|--------|-------------|------------------|
 | Body | 16px | 400 (regular) | 1.5 | `text-base font-normal leading-normal` |
 | Label | 14px | 400 (regular) | 1.5 | `text-sm font-normal leading-normal` |
-| Heading | 20px | 600 (semibold) | 1.2 | `text-xl font-semibold` |
+| Heading | 20px | 700 (bold) | 1.2 | `text-xl font-bold` |
 | Display | 28px | 700 (bold) | 1.2 | `text-3xl font-bold` |
 
 **Typographic hierarchy rules:**
 - Page titles (homepage h1, detail page title): Display size (28px, bold)
-- Section headings on detail page (background, pain points, solution, effects, timeline): Heading size (20px, semibold)
-- Card titles (industry cards, case cards): Heading size (20px, semibold)
+- Section headings on detail page (background, pain points, solution, effects, timeline): Heading size (20px, bold)
+- Card titles (industry cards, case cards): Heading size (20px, bold)
 - Card body text, summary, descriptions: Body size (16px, regular)
 - Badges, tags, breadcrumbs, bottom tab labels: Label size (14px, regular)
 - Number card values: Display size (28px, bold) -- D-08 specifies prominent effect numbers
@@ -229,7 +230,7 @@ The executor should use shadcn's built-in semantic tokens for non-accent element
 |                                                          |
 |  ─────────────────────────────────                        |  <- Separator
 |                                                          |
-|  企业背景                                                 |  <- Heading (20px semibold)
+|  企业背景                                                 |  <- Heading (20px bold)
 |  {background text...}                                     |  <- Body
 |                                                          |
 |  ─────────────────────────────────                        |  <- Separator
@@ -466,4 +467,4 @@ npx shadcn@latest add card badge breadcrumb button input tabs skeleton separator
 - [ ] Dimension 5 Spacing: PASS
 - [ ] Dimension 6 Registry Safety: PASS
 
-**Approval:** pending
+**Approval:** approved 2026-04-15
