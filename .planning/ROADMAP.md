@@ -27,6 +27,13 @@
 - DATA-01, DATA-02 (数据管理)
 - TECH-01 (技术质量-移动端)
 
+**Plans:** 3 plans in 2 waves
+
+Plans:
+- [ ] 01-01-PLAN.md -- Project scaffold, types, seed data, homepage, and navigation
+- [ ] 01-02-PLAN.md -- Case list page with industry filter, search, and masonry grid
+- [ ] 01-03-PLAN.md -- Case detail page with breadcrumb, content sections, and number cards
+
 **成功标准**:
 1. 用户可以在首页选择三大行业之一
 2. 用户可以浏览该行业的案例列表
@@ -34,17 +41,6 @@
 4. 移动端访问正常显示
 5. 页面加载时间 < 3秒
 6. 系统包含20个种子案例
-
-**主要任务**:
-- 初始化Next.js 16项目
-- 配置Tailwind CSS + shadcn/ui
-- 创建首页（行业选择入口）
-- 创建案例列表页（行业筛选）
-- 创建案例详情页
-- 准备20个种子案例数据
-- 实现响应式导航
-- 实现搜索功能
-- 配置移动端适配
 
 ### Phase 2: 数据可视化
 
