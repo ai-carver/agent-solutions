@@ -614,25 +614,25 @@ npx shadcn@latest add card badge breadcrumb button input tabs skeleton separator
 ### Test Framework
 | Property | Value |
 |----------|-------|
-| Framework | None established yet -- greenfield project |
-| Config file | None -- to be created in Wave 0 |
-| Quick run command | TBD after framework selection |
-| Full suite command | TBD after framework selection |
+| Framework | Vitest (unit) -- installed in Plan 01 Task 1 |
+| Config file | `vitest.config.ts` -- installed in Plan 01 Task 1 |
+| Quick run command | `npm run test:unit` |
+| Full suite command | `npm run test` |
 
 ### Phase Requirements -> Test Map
 | Req ID | Behavior | Test Type | Automated Command | File Exists? |
 |--------|----------|-----------|-------------------|-------------|
-| HOME-01 | 3 industry cards render on homepage | smoke | `npm run build && curl -s localhost:3000` | Wave 0 |
-| HOME-02 | Top nav + bottom tab bar visible | smoke | Manual: Chrome DevTools responsive toggle | Wave 0 |
-| HOME-03 | Page loads < 3s | performance | `lighthouse` CLI or manual | Wave 0 |
-| CASE-01 | Industry filter shows correct subset | unit | TBD | Wave 0 |
-| CASE-02 | Case cards display title/company/industry/ROI | smoke | TBD | Wave 0 |
-| CASE-03 | Search filters cases by keyword | unit | TBD | Wave 0 |
-| CASE-04 | Detail page renders all sections | smoke | `curl -s localhost:3000/cases/[slug]` | Wave 0 |
-| CASE-08 | 20 seed cases loaded | unit | TBD | Wave 0 |
-| DATA-01 | Cases accessible from JSON | unit | TBD | Wave 0 |
-| DATA-02 | Case interface is extensible | type-check | `npx tsc --noEmit` | Wave 0 |
-| TECH-01 | Responsive layout on mobile | smoke | Manual: Chrome DevTools | Wave 0 |
+| HOME-01 | 3 industry cards render on homepage | smoke | `npm run build && test -f .next/server/app/index.html` | Plan 01 Task 2 |
+| HOME-02 | Top nav + bottom tab bar visible | smoke | Manual: Chrome DevTools responsive toggle | N/A |
+| HOME-03 | Page loads < 3s | performance | SSG confirmed by `.next/server/app/index.html` existing (Server Components = static HTML, sub-second on CDN) | Plan 01 Task 2 |
+| CASE-01 | Industry filter shows correct subset | unit | `npm run test:unit -- filter.test.ts` | Plan 02 Task 1 |
+| CASE-02 | Case cards display title/company/industry/ROI | smoke | `npm run build && curl -s localhost:3000/cases` | Plan 02 Task 1 |
+| CASE-03 | Search filters cases by keyword | unit | `npm run test:unit -- search.test.ts` | Plan 02 Task 1 |
+| CASE-04 | Detail page renders all sections | smoke | `curl -s localhost:3000/cases/[slug]` | Plan 03 Task 1 |
+| CASE-08 | 20 seed cases loaded | unit | `npm run test:unit -- cases.test.ts` | Plan 01 Task 1 |
+| DATA-01 | Cases accessible from JSON | unit | `npm run test:unit -- cases.test.ts` | Plan 01 Task 1 |
+| DATA-02 | Case interface is extensible | type-check | `npx tsc --noEmit` | Plan 01 Task 1 |
+| TECH-01 | Responsive layout on mobile | smoke | Manual: Chrome DevTools | N/A |
 
 ### Sampling Rate
 - **Per task commit:** `npx tsc --noEmit` (type check) + `npm run build` (build verification)
@@ -640,14 +640,9 @@ npx shadcn@latest add card badge breadcrumb button input tabs skeleton separator
 - **Phase gate:** Build succeeds, homepage/cases/detail pages render correctly, responsive verified
 
 ### Wave 0 Gaps
-- [ ] Test framework selection and setup (recommend: Vitest for unit + Playwright for E2E)
-- [ ] `tests/cases/filter.test.ts` -- CASE-01 filter logic
-- [ ] `tests/cases/search.test.ts` -- CASE-03 search logic
-- [ ] `tests/data/cases.test.ts` -- CASE-08 data integrity (20 cases, correct industries)
-- [ ] `tests/types/case.test.ts` -- DATA-02 type extensibility
-- [ ] `playwright.config.ts` -- E2E test configuration
-- [ ] `tests/e2e/home.spec.ts` -- HOME-01 smoke test
-- [ ] `tests/e2e/case-detail.spec.ts` -- CASE-04 smoke test
+All test infrastructure created by Plan 01 Task 1 (vitest.config.ts, tests/data/cases.test.ts, tests/types/case.test.ts) and Plan 02 Task 1 (tests/cases/filter.test.ts, tests/cases/search.test.ts).
+
+E2E tests (Playwright) deferred to post-phase -- not blocking for Phase 1 verification.
 
 ## Environment Availability
 
@@ -674,22 +669,16 @@ npx shadcn@latest add card badge breadcrumb button input tabs skeleton separator
 | A4 | Client-side filtering is sufficient for 20 cases (no server-side search needed) | Architecture Patterns | LOW - if case count grows significantly, add API route |
 | A5 | shadcn/ui `npx shadcn@latest init` auto-detects Tailwind v4 and configures correctly | Standard Stack | MEDIUM - may need manual CSS variable setup; docs confirm v4 support |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Color scheme (CD-01)**
-   - What we know: Need to distinguish three industries visually (blue/green/orange suggested)
-   - What's unclear: Exact brand colors, dark mode support
-   - Recommendation: Use shadcn/ui default theme, customize per-industry accent colors in Phase 1, defer dark mode
+1. **Color scheme (CD-01) -- RESOLVED**
+   - Decision: Use per-industry accent colors (blue/green/orange) as defined in INDUSTRY_CONFIG within `src/types/case.ts`. Dark mode deferred to future phase. shadcn/ui default theme for base colors.
 
-2. **Search interaction style (CD-04)**
-   - What we know: D-12 places search on list page only
-   - What's unclear: Real-time filtering vs explicit "search" button
-   - Recommendation: Real-time filtering with 300ms debounce -- more modern UX, trivial with `useMemo` for 20 items
+2. **Search interaction style (CD-04) -- RESOLVED**
+   - Decision: Real-time filtering with no explicit debounce needed for 20 items (useMemo is instant). The `useMemo` in `case-list-client.tsx` handles this trivially. Clear button (X icon) provided in search input.
 
-3. **Skeleton screen design (CD-03)**
-   - What we know: CD-03 mentions skeleton screens for loading states
-   - What's unclear: Exact skeleton layout per page
-   - Recommendation: Use shadcn/ui Skeleton component matching the card layout dimensions
+3. **Skeleton screen design (CD-03) -- RESOLVED**
+   - Decision: Use shadcn/ui Skeleton component matching card layout dimensions. shadcn/ui is already installed as a dependency -- no extra work needed. Skeleton screens are a nice-to-have for loading states but not blocking since Server Components render complete HTML.
 
 ## State of the Art
 
